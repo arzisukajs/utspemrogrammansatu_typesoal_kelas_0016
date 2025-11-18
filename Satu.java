@@ -3,6 +3,8 @@ public class Satu {
     public static void main(String[] args) {
         Scanner arzi = new Scanner(System.in);
 
+        double GajiBersihBulanan = 0;
+
         System.out.print("masukkan gaji pokok : ");
         double pokok = arzi.nextDouble();
 
@@ -12,15 +14,12 @@ public class Satu {
         System.out.print("masukkan tunjangan makan : ");
         double tMakan = arzi.nextDouble();
 
-        // buat var kesehatan
-        double kesehatan = 0.9;
-
         // menghitung rumus
-        double potongan = (pokok) / (kesehatan);
-        System.out.println(potongan);
+        double potongan = pokok * 0.10;
+        GajiBersihBulanan = (pokok - potongan) + tTransport + tMakan;
 
-        double gajiBersih = (potongan + tTransport + tMakan);
-        System.out.println("hasil dari gaji bersih yang di dapat karyawan : " + gajiBersih);
+        System.out.println("\n=== Hasil Gaji Per Bulan ===");
+        System.out.printf("Gaji Bersih Per Bulan: %.2f\n", GajiBersihBulanan);
 
         arzi.close();
     }
